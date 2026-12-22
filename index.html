@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light">
-<title>熱處理｜96 題互動測驗</title>
+<title>熱處理｜96 題互動測驗（雙模式）</title>
 <style>
 :root{--bg:#f3f6fa;--paper:#fff;--ink:#17293b;--sub:#61758a;--line:#dce4ee;--blue:#215ada;--blueBg:#eef4ff;--red:#bc1f33;--redBg:#fff0f1;--green:#18724f;--greenBg:#eaf8f1}
 *{box-sizing:border-box}
@@ -36,12 +36,14 @@ footer{font-size:.8rem;color:var(--sub);text-align:center;margin-top:22px}
 @media(max-width:540px){body{padding:10px 9px 48px}.card{padding:16px;margin:10px 0}.top{flex-direction:column;align-items:stretch}.field{min-width:45%}.choice{padding:12px}.choice.selected,.choice.correct,.choice.wrong{padding:11px}.nav button{flex:1}.stem{margin-top:12px}}
 
 .reviewBox{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0;background:white}.reviewBox h3{font-size:1rem;margin:0 0 12px}.reviewStem{font-size:1rem;font-weight:750;margin:8px 0}.reviewOption{padding:5px 9px;border-radius:5px;margin:3px 0;border-left:3px solid transparent;font-size:.92rem}.reviewOption.isCorrect{background:var(--greenBg);color:var(--green);border-left-color:var(--green);font-weight:750}.reviewOption.isWrong{background:var(--redBg);color:var(--red);border-left-color:var(--red);font-weight:750}.miniAnswer{margin:8px 0;color:var(--red);font-weight:750}.miniExplain{background:#f6f9fd;padding:12px;border-radius:8px;font-size:.88rem;margin-top:10px}.panelTitle{font-size:1.1rem;font-weight:800}.quickButtons{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.quickButtons button{font-size:.92rem}.instantBox{display:flex;align-items:center;gap:9px;font-size:.91rem;margin-top:13px}.instantBox input{width:18px;height:18px;accent-color:var(--blue)}#reviewPanel,#livePanel{display:none}#reviewPanel.show,#livePanel.show{display:block}@media(max-width:540px){.reviewBox{padding:12px}.quickButtons button{flex:1}}
+
+.modeArea{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.modeLabel{font-weight:750;display:block;font-size:.92rem;margin-bottom:7px}.modeArea select{max-width:520px;border:2px solid #99b7e8;background:#f7faff;font-weight:700}.modeArea .note{max-width:690px}
 </style></head><body>
 <main>
-<header class="top"><div><h1>熱處理｜96 題隨機測驗</h1><p class="subtitle">以老師講義題目為主，參照熱處理技術士題庫整理；保留原選項</p></div><button type="button" class="primary" id="new">↻ 出新考卷</button></header>
+<header class="top"><div><h1>熱處理｜96 題隨機測驗</h1><p class="note">版本 2026.12.22 · 雙模式更新 · 交卷後核對為預設</p><p class="subtitle">以老師講義題目為主，參照熱處理技術士題庫整理；保留原選項</p></div><button type="button" class="primary" id="new">↻ 出新考卷</button></header>
 <section class="card">
 <div class="controls"><div class="field"><label for="topic">題目範圍</label><select id="topic"><option value="all">所有單元（96 題）</option></select></div><div class="field"><label for="amount">每回題數</label><select id="amount"><option value="10">10 題</option><option value="20" selected>20 題</option><option value="40">40 題</option><option value="all">全部（所選單元所有題）</option></select></div></div>
-<p class="note">每回隨機抽題；已移除原第 14、23、38 題重複題，保留老師原選項與原題號。</p><label class="instantBox"><input id="instant" type="checkbox" checked><span>作答中即時核對：答錯紅字、正解綠字，下方彙整所有錯題（可取消以模擬考試）</span></label></section>
+<p class="note">每回隨機抽題；已移除原第 14、23、38 題重複題，保留老師原選項與原題號。</p><div class="modeArea"><label for="instant" class="modeLabel">作答模式</label><select id="instant" aria-label="選擇作答模式"><option value="exam" selected>模擬考試｜交卷後才公布答案</option><option value="instant">即時練習｜選答案立即核對與解析</option></select><p class="note" id="modeHint">模擬考試：作答過程不顯示對錯與正解；交卷後一次展開所有錯題及未作答題目的解析。</p></div></section>
 <section class="card" id="gradePanel"><div class="score" id="score"></div><div id="breakdown" class="muted"></div><div class="quickButtons"><button class="primary" type="button" id="retryWrong">↻ 錯題重練</button><button type="button" id="showAllReview">檢視全部題目解析</button></div><label class="errorFilter" id="errorFilterWrap"><input type="checkbox" id="onlyWrong"> 只檢視答錯及未作答題目</label></section>
 <section class="card" id="reviewPanel" aria-live="polite"><div class="panelTitle" id="reviewHeading">答錯及未作答題目（完整展開）</div><p class="note">全部錯題直接列出，不用按上一題／下一題；紅字為你的錯誤答案，綠字為正解。</p><div id="reviewList"></div></section><section class="card" id="quizPanel">
 <div class="status"><span id="position">第 1 題</span><span id="answered">已作答 0 題</span></div>
@@ -62,6 +64,7 @@ footer{font-size:.8rem;color:var(--sub);text-align:center;margin-top:22px}
 const bank=JSON.parse(document.getElementById("quizdata").textContent);
 const keys=["①","②","③","④"];
 const $=id=>document.getElementById(id);
+const isInstant=()=> $("instant").value==="instant";
 let exam=[],answers=new Map(),pos=0,submitted=false,wrongOnly=false,retrySubset=null;let showAllCards=false;
 const ranges=[[1,7,"Fe–C 平衡圖"],[8,22,"冷卻變態圖"],[23,31,"麻田散鐵"],[32,38,"硬化能"],[39,45,"退火"],[46,50,"正常化"],[51,58,"淬火"],[59,65,"淬火液"],[66,73,"滲碳硬化法"],[74,81,"氮化法"],[82,85,"元素影響"],[86,92,"回火"],[93,99,"恆溫熱處理"]];
 for(const r of ranges){const opt=document.createElement("option");opt.value=r[2];opt.textContent=r[2]+"（"+(bank.filter(q=>q.topic===r[2]).length)+" 題）";$("topic").appendChild(opt);}
@@ -92,7 +95,7 @@ function fillCards(container,qs){
 }
 function renderLive(){
  const live=$("livePanel");
- if(submitted||!$("instant").checked){live.classList.remove("show");return}
+ if(submitted||!isInstant()){live.classList.remove("show");return}
  const wrong=exam.filter(q=>answers.has(q.id)&&answers.get(q.id)!==q.correct);
  live.classList.toggle("show",wrong.length>0);
  if(wrong.length){$("liveHeading").textContent="作答中答錯 "+wrong.length+" 題（全部展開）";fillCards("liveList",wrong)}
@@ -118,14 +121,14 @@ $("choices").replaceChildren();
 const picked=answers.get(q.id);
 q.options.forEach((option,i)=>{
 let cls="choice";
-if(submitted||($("instant").checked&&picked!==undefined)){if(i===q.correct)cls+=" correct";else if(i===picked)cls+=" wrong";}
+if(submitted||(isInstant()&&picked!==undefined)){if(i===q.correct)cls+=" correct";else if(i===picked)cls+=" wrong";}
 else if(i===picked)cls+=" selected";
 const button=makeNode("button",cls);button.type="button";button.disabled=submitted;button.setAttribute("aria-pressed",String(picked===i));
 button.append(makeNode("span","number",keys[i]),makeNode("span","",option));
 button.addEventListener("click",()=>{answers.set(q.id,i);render();});$("choices").appendChild(button);
 });
 $("response").replaceChildren();
-if(submitted||($("instant").checked&&picked!==undefined)){
+if(submitted||(isInstant()&&picked!==undefined)){
 const res=makeNode("div","result");
 if(picked===undefined)res.append(makeNode("p","resultLine muted","你尚未作答"));
 else if(picked===q.correct)res.append(makeNode("p","resultLine goodText","✓ 你的答案："+keys[picked]+" "+q.options[picked]+"（正確）"));
@@ -171,7 +174,7 @@ $("onlyWrong").addEventListener("change",()=>{
 wrongOnly=$("onlyWrong").checked;pos=0;render();
 });
 
-$("instant").addEventListener("change",render);
+$("instant").addEventListener("change",()=>{$("modeHint").textContent=isInstant()?"即時練習：每次選答案立即標示對錯，並在下方集中列出錯題；交卷後仍可重練錯題。":"模擬考試：作答過程不顯示對錯與正解；交卷後一次展開所有錯題及未作答題目的解析。";render();});
 $("retryWrong").addEventListener("click",()=>{const subset=exam.filter(q=>answers.get(q.id)!==q.correct);if(subset.length){retrySubset=subset;start();$("quizPanel").scrollIntoView({block:"start"})}});
 $("showAllReview").addEventListener("click",()=>{showAllCards=!showAllCards;renderSummary();$("reviewPanel").scrollIntoView({block:"start"})});
 start();
