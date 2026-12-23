@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light">
-<title>熱處理｜100 題互動測驗（雙模式）</title>
+<title>熱處理｜必考優先、申論題與100題隨機測驗</title>
 <style>
 :root{--bg:#f3f6fa;--paper:#fff;--ink:#17293b;--sub:#61758a;--line:#dce4ee;--blue:#215ada;--blueBg:#eef4ff;--red:#bc1f33;--redBg:#fff0f1;--green:#18724f;--greenBg:#eaf8f1}
 *{box-sizing:border-box}
@@ -38,9 +38,65 @@ footer{font-size:.8rem;color:var(--sub);text-align:center;margin-top:22px}
 .reviewBox{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0;background:white}.reviewBox h3{font-size:1rem;margin:0 0 12px}.reviewStem{font-size:1rem;font-weight:750;margin:8px 0}.reviewOption{padding:5px 9px;border-radius:5px;margin:3px 0;border-left:3px solid transparent;font-size:.92rem}.reviewOption.isCorrect{background:var(--greenBg);color:var(--green);border-left-color:var(--green);font-weight:750}.reviewOption.isWrong{background:var(--redBg);color:var(--red);border-left-color:var(--red);font-weight:750}.miniAnswer{margin:8px 0;color:var(--red);font-weight:750}.miniExplain{background:#f6f9fd;padding:12px;border-radius:8px;font-size:.88rem;margin-top:10px}.panelTitle{font-size:1.1rem;font-weight:800}.quickButtons{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.quickButtons button{font-size:.92rem}.instantBox{display:flex;align-items:center;gap:9px;font-size:.91rem;margin-top:13px}.instantBox input{width:18px;height:18px;accent-color:var(--blue)}#reviewPanel,#livePanel{display:none}#reviewPanel.show,#livePanel.show{display:block}@media(max-width:540px){.reviewBox{padding:12px}.quickButtons button{flex:1}}
 
 .modeArea{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.modeLabel{font-weight:750;display:block;font-size:.92rem;margin-bottom:7px}.modeArea select{max-width:520px;border:2px solid #99b7e8;background:#f7faff;font-weight:700}.modeArea .note{max-width:690px}
+
+.studHero{background:linear-gradient(115deg,#fff,#edf3ff);border:1px solid #c4d5e7;border-radius:15px;padding:22px;margin-bottom:14px}
+.studHero h1{font-size:clamp(1.4rem,3.6vw,1.9rem);margin:0 0 8px}
+.studHero p{margin:0;color:var(--sub);line-height:1.8;font-size:.89rem}
+.studNav{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.studNav a{text-decoration:none;border:1px solid #b7c8df;background:#fff;color:#214f97;border-radius:9px;padding:9px 12px;font-weight:700;font-size:.9rem}
+.studSection{scroll-margin-top:12px}
+.studSection h2{font-size:1.25rem;margin:0}
+.studSub{font-size:.88rem;color:var(--sub);line-height:1.75;margin:9px 0 15px}
+.studCard{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0}
+.studCard summary{display:flex;align-items:flex-start;gap:9px;padding:13px;cursor:pointer;list-style:none;line-height:1.65}
+.studCard summary::-webkit-details-marker{display:none}
+.studCard summary::after{content:"＋";margin-left:auto;color:#6480a0;font-size:1.2rem;line-height:1.2}
+.studCard[open] summary::after{content:"－"}
+.studCard summary:hover{background:#f8fbff}
+.studNum{font-size:.82rem;color:#55789c;font-weight:750;min-width:21px}
+.studQuestion{flex:1;font-weight:700}
+.studTag{font-size:.75rem;background:#eef3f8;color:#5c728b;border-radius:5px;padding:2px 6px;white-space:nowrap;margin-top:2px}
+.studAnswer{padding:13px 16px;border-top:1px solid var(--line);background:#f7fafc}
+.studLabel{font-size:.81rem;color:#1c5694;font-weight:750;margin-bottom:6px}
+.studBody{font-size:.94rem;line-height:1.9;white-space:pre-line}
+.studGuide{padding:13px;background:#f2f7fc;border-left:3px solid #88aacb;border-radius:6px;font-size:.89rem;line-height:1.85;margin:0 0 16px}
+.studFoot{font-size:.78rem;color:var(--sub);line-height:1.7;margin:15px 0 0}
+@media(max-width:640px){.studHero{padding:16px}.studCard summary{flex-wrap:wrap}.studTag{order:3;margin-left:30px}.studQuestion{min-width:calc(100% - 86px)}}
 </style></head><body>
 <main>
-<header class="top"><div><h1>熱處理｜100 題隨機測驗</h1><p class="note">更新時間 2026-12-22 22:20（台灣時間） · 100 題 · 交卷後核對為預設</p><p class="subtitle">以老師講義題目為主，參照熱處理技術士題庫整理；保留原選項</p></div><button type="button" class="primary" id="new">↻ 出新考卷</button></header>
+
+<section class="studHero" id="studyTop"><h1>熱處理｜必考重點與申論題</h1><p>根據老師講義提示、課堂追問及先前複習筆記彙整。「必考優先」表示建議優先準備，不代表老師已正式公布試題及配分；申論題為練習擬答。</p><nav class="studNav"><a href="#study-priority">必考優先 12 題</a><a href="#study-essays">申論擬答 12 題</a><a href="#quizstart">開始 100 題測驗</a></nav></section>
+<section class="card studSection" id="study-priority"><h2>一、必考優先複習題（12 題）</h2><p class="studSub">先看題目自問答案，點開即可檢視重點。依「老師明示／要求熟記／講義提示／課堂追問」分別標示來源性質。</p><details class="studCard"><summary><span class="studNum">01</span><span class="studQuestion">哪一條熱處理路徑能得到變韌鐵？</span><small class="studTag">講義明示</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">選 ①。先使鋼沃斯田鐵化，快速通過 S 曲線鼻端，在鼻端以下、Ms 以上的變韌鐵區恆溫，直到完</div></div></details>
+<details class="studCard"><summary><span class="studNum">02</span><span class="studQuestion">含碳量增加，正常化溫度和硬度各怎麼變？</span><small class="studTag">老師提過的考題</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">亞共析碳鋼的 A₃ 隨含碳量增加而下降，所以正常化溫度降低。正常化後波來鐵比例提高，初析肥粒</div></div></details>
+<details class="studCard"><summary><span class="studNum">03</span><span class="studQuestion">麻田散鐵如何定義？</span><small class="studTag">老師要求熟記</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">碳過飽和的肥粒鐵。沃斯田鐵快速冷卻時，碳來不及擴散，以無擴散剪切方式變態，典型含碳麻田</div></div></details>
+<details class="studCard"><summary><span class="studNum">04</span><span class="studQuestion">滲碳、氮化要記哪些數值？</span><small class="studTag">老師要求熟記</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">課堂常用值為滲碳 900～950 °C，表面約 0.8% C，淬火後約 800 HV。氮化約 500～550 °C，典型氮</div></div></details>
+<details class="studCard"><summary><span class="studNum">05</span><span class="studQuestion">三種「做兩次」如何區分？</span><small class="studTag">課堂追問</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">滲碳兩次淬火，先細化心部、再細化表層。9% Ni 鋼兩次正常化，利用高硬化能與再次沃斯田鐵化</div></div></details>
+<details class="studCard"><summary><span class="studNum">06</span><span class="studQuestion">超高強度鋼有哪些強化途徑？</span><small class="studTag">講義第 34～37 頁</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">低溫回火保留麻田散鐵強度。二次硬化靠細小合金碳化物析出。麻時效鋼靠介金屬化合物析出。老</div></div></details>
+<details class="studCard"><summary><span class="studNum">07</span><span class="studQuestion">Ms／Mf、殘留沃斯田鐵及冷卻速率如何影響麻田散鐵形成？</span><small class="studTag">老師明示重點</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">Ms 是麻田散鐵開始溫度，Mf 是近乎完成溫度；碳含量及部分合金元素上升通常降低 Ms。若冷卻終溫不足可能保留沃斯田鐵。冷卻速率決定能否避開較高溫的擴散型變態，不能說 Ms 只由冷卻快慢決定。</div></div></details>
+<details class="studCard"><summary><span class="studNum">08</span><span class="studQuestion">波來鐵、上／下變韌鐵、回火麻田散鐵的組織與性質差在哪裡？</span><small class="studTag">老師明示重點</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">波來鐵為肥粒鐵＋雪明碳鐵層片；上變韌鐵的碳化物常位於片條間，下變韌鐵細小碳化物常位於片條內；回火麻田散鐵則由淬火麻田散鐵再加熱形成。比較時應連結碳化物形態、熱歷程及韌性。</div></div></details>
+<details class="studCard"><summary><span class="studNum">09</span><span class="studQuestion">什麼是硬化能？Jominy 曲線要怎麼判讀？</span><small class="studTag">老師明示重點</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">硬化能指能達到足夠淬硬深度的能力，不等於局部硬度。Jominy 曲線橫軸為距噴水端沿試片軸向的距離，縱軸為硬度；相近條件下，距離增加時硬度下降較慢者通常硬化能較好。</div></div></details>
+<details class="studCard"><summary><span class="studNum">10</span><span class="studQuestion">什麼是質量效應？越大還是越小比較好？</span><small class="studTag">老師明示重點</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">大斷面工件中心散熱較慢，較可能無法充分形成麻田散鐵，造成心部和表面硬度差異。若希望厚截面各處均勻淬硬，課堂上以質量效應較小為較有利的方向。</div></div></details>
+<details class="studCard"><summary><span class="studNum">11</span><span class="studQuestion">理想臨界直徑 Dᵢ 的定義與大小代表什麼？</span><small class="studTag">老師明示重點</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">Dᵢ 是理想淬火條件下，圓棒中心恰好形成 50% 麻田散鐵時的直徑；越大代表硬化能越好。它並不等於實際水淬或油淬成品的最大可用直徑。</div></div></details>
+<details class="studCard"><summary><span class="studNum">12</span><span class="studQuestion">合金元素如何影響 Dᵢ？課堂乘數如何使用？</span><small class="studTag">老師明示重點</small></summary><div class="studAnswer"><div class="studLabel">答題重點</div><div class="studBody">Dᵢ＝Dᵢ,C × fMn × fMo × fCr × fSi × fNi × …。課堂使用的元素乘數係數依序為 Mn 4.10、Mo 3.14、Cr 2.33、Si 0.64、Ni 0.52，例如 Mn=0.90 wt% 時，fMn=1+4.10×0.90=4.69。此為指定經驗模型，須留意適用條件。</div></div></details><p class="studFoot">依據：《熱處理期末複習_必考題與申論擬答》第 1 頁；《熱處理_三份課程整合筆記》第 2～10 頁。</p></section>
+<section class="card studSection" id="study-essays"><h2>二、申論題與參考擬答（12 題）</h2><p class="studSub">依老師課堂追問、熱處理設計方向及講義案例整理；不等於老師已公布正式申論題。</p><div class="studGuide"><strong>申論作答順序：</strong>材料與目標 → 相圖或變態圖 → 加熱、持溫、冷卻條件 → 組織變化 → 硬度、強度、韌性或變形 → 驗證與限制。</div><details class="studCard"><summary><span class="studNum">01</span><span class="studQuestion">正常化與完全退火的加熱溫度相近，為何硬度不同？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">對同一亞共析碳鋼，兩者通常都加熱至 A₃ 以上約 30～50 °C。正常化採空冷，轉變溫度較低，波來</div></div></details>
+<details class="studCard"><summary><span class="studNum">02</span><span class="studQuestion">為何同樣空冷，1280 °C 與 930 °C 的金相差很多？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">課堂案例中，1280 °C 持溫使原沃斯田鐵晶粒粗大，初析肥粒鐵沿粗大晶界形成明顯網狀分布。930</div></div></details>
+<details class="studCard"><summary><span class="studNum">03</span><span class="studQuestion">為何滲碳後安排兩次淬火？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">長時間高溫滲碳使晶粒粗化，且表面高碳、心部低碳，適合的沃斯田鐵化溫度不同。第一次依低碳</div></div></details>
+<details class="studCard"><summary><span class="studNum">04</span><span class="studQuestion">為何滲碳後最高硬度可能出現在表面下方？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">表面碳含量高會提高麻田散鐵本身的硬度，也會降低 Ms、Mf，使室溫殘留沃斯田鐵增加。稍往內</div></div></details>
+<details class="studCard"><summary><span class="studNum">05</span><span class="studQuestion">過共析鋼普通退火後仍偏硬，如何改善？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">先看金相是否仍有連續網狀或片狀雪明碳鐵。以課堂約 1.13% C 鋼為例，900 °C 退火後再加熱至</div></div></details>
+<details class="studCard"><summary><span class="studNum">06</span><span class="studQuestion">氮化用鋼為何添加 Al、Cr、Mo？為何限制碳量？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">Al 形成細小而硬的氮化物，提高表面硬度。Cr 也能形成氮化物，課堂強調其對有效硬化層的貢獻。</div></div></details>
+<details class="studCard"><summary><span class="studNum">07</span><span class="studQuestion">氮化前為何先調質？為何淬火、回火溫度較高？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">先淬火與高溫回火，使心部具有足夠強度與韌性。淬火加熱溫度依合金鋼的臨界溫度及碳化物溶解</div></div></details>
+<details class="studCard"><summary><span class="studNum">08</span><span class="studQuestion">9% Ni 鋼為何能空冷形成麻田散鐵？為何正常化兩次？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">Ni 提高硬化能，延緩擴散型變態，因此空冷也可得到麻田散鐵。第一次較高溫正常化使組織重新沃</div></div></details>
+<details class="studCard"><summary><span class="studNum">09</span><span class="studQuestion">為何有些鋼需要回火兩次以上？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">第一次回火使原有麻田散鐵釋放應力，也可能使殘留沃斯田鐵失去穩定性，在冷卻時轉成新生麻田</div></div></details>
+<details class="studCard"><summary><span class="studNum">10</span><span class="studQuestion">為什麼有時低溫回火兩次，有時高溫回火兩次？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">回火溫度取決於強化機制。低溫回火保留較高麻田散鐵強度。Cr–Mo–V 等二次硬化鋼需要較高溫度</div></div></details>
+<details class="studCard"><summary><span class="studNum">11</span><span class="studQuestion">硬度與硬化能有何不同？以 1040／4140 和 Jominy 試驗說明。</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">硬度是局部抵抗壓入、塑性變形的能力；硬化能是淬火硬化能延伸至多深的能力。1040 與 4140 含碳量接近，但 4140 的 Cr、Mo 通常能延緩擴散型變態，使較厚斷面心部更容易淬硬。在 Jominy 試驗中，硬度隨距淬水端距離增加而下降較慢，通常代表較佳硬化能。Jominy 軸向距離不能直接當成工件半徑或臨界直徑。</div></div></details>
+<details class="studCard"><summary><span class="studNum">12</span><span class="studQuestion">開放式設計申論：過共析鋼若需高硬度與耐磨性，該如何規劃熱處理流程？</span><small class="studTag">申論擬答</small></summary><div class="studAnswer"><div class="studLabel">參考擬答</div><div class="studBody">這是依老師提過的「自行設計熱處理流程」形式與過共析鋼案例整理的練習題，並非已公布正式題目。
+① 確認鋼種、含碳量、起始組織，以及耐磨、硬度、韌性與尺寸目標。
+② 若加工性不佳或有網狀碳化物，先考慮合適的球化退火。
+③ 依 A₁、Acm 及鋼種規格選定沃斯田鐵化條件，避免晶粒過度長大。
+④ 依硬化能、尺寸及淬裂風險選淬火介質，再以適當回火改善韌性。
+⑤ 檢查殘留沃斯田鐵、金相、表面與心部硬度、變形量與實際耐磨要求。溫度、時間須以實際鋼種與規格決定。</div></div></details><p class="studFoot">依據：《熱處理期末複習_必考題與申論擬答》第 2～3、6～8 頁；《熱處理_三份課程整合筆記》第 6～10 頁。個案製程須依實際鋼種與規格訂定。</p></section>
+
+<header class="top" id="quizstart"><div><h1>熱處理｜100 題隨機測驗</h1><p class="note">更新時間 2026-12-23 15:15（台灣時間） · 100 題 · 交卷後核對為預設</p><p class="subtitle">以老師講義題目為主，參照熱處理技術士題庫整理；保留原選項</p></div><button type="button" class="primary" id="new">↻ 出新考卷</button></header>
 <section class="card">
 <div class="controls"><div class="field"><label for="topic">題目範圍</label><select id="topic"><option value="all">所有單元（100 題）</option></select></div><div class="field"><label for="amount">每回題數</label><select id="amount"><option value="10">10 題</option><option value="20" selected>20 題</option><option value="40">40 題</option><option value="all">全部（所選單元所有題）</option></select></div></div>
 <p class="note">每回隨機抽題；已移除原第 14、23、38 題重複題，保留老師原選項與原題號。</p><div class="modeArea"><label for="instant" class="modeLabel">作答模式</label><select id="instant" aria-label="選擇作答模式"><option value="exam" selected>模擬考試｜交卷後才公布答案</option><option value="instant">即時練習｜選答案立即核對與解析</option></select><p class="note" id="modeHint">模擬考試：作答過程不顯示對錯與正解；交卷後一次展開所有錯題及未作答題目的解析。</p></div></section>
